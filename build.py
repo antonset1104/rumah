@@ -240,7 +240,7 @@ def main() -> None:
             info_page(lang, kind)
     write("404.html", "<!doctype html><html lang='id'><meta charset='utf-8'><title>Halaman tidak ditemukan | Vijeron</title><link rel='stylesheet' href='/assets/site.css'><main class='wrap info-page'><h1>Halaman tidak ditemukan</h1><p>Kembali ke <a href='/'>Rumah Terukur</a>.</p></main></html>")
     write("robots.txt", "User-agent: *\nAllow: /\nSitemap: https://rumah.vijeron.com/sitemap.xml\n")
-    write("ads.txt", "google.com, pub-6180580801533680, DIRECT, f08c47fec0942fa0\n")
+    write("ads.txt", "# No direct advertising seller is declared in this static build.\n")
     write("_headers", "/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: SAMEORIGIN\n  Permissions-Policy: camera=(), microphone=(), geolocation=()\n  Cache-Control: public, max-age=0, must-revalidate\n\n/assets/*\n  Cache-Control: public, max-age=3600, must-revalidate\n\n/sitemap.xml\n  Content-Type: application/xml; charset=utf-8\n\n/ads.txt\n  Content-Type: text/plain; charset=utf-8\n")
     xml = Element("urlset", xmlns="http://www.sitemaps.org/schemas/sitemap/0.9")
     for url in URLS:
