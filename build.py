@@ -1,8 +1,6 @@
 """Build the framework-free, bilingual Rumah Terukur site into dist/."""
 from __future__ import annotations
 
-ADS_LOADER = '<script defer src="https://vijeron.com/assets/vijeron-ads.js"></script>'
-
 import html
 import json
 import shutil
@@ -14,7 +12,8 @@ from content import GUIDES, SOURCES
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "dist"
 SITE = "https://rumah.vijeron.com"
-UPDATED = "2026-10-09"
+PUBLISHED = "2026-10-09"
+UPDATED = "2026-11-26"
 URLS: list[str] = []
 
 T = {
@@ -25,8 +24,8 @@ T = {
         "start": "Pelajari cara mengukur", "calc": "Buka kalkulator", "hero_note": "Pengukuran lebih penting daripada angka cepat", "hero_note_body": "Bentuk ruang, bukaan, pola pemasangan, dan spesifikasi kemasan menentukan hasil. Simpan sketsa dan periksa ulang ukuran sebelum membeli.",
         "steps": "Dari sketsa ke daftar belanja", "step1": "Ukur bidang yang benar-benar akan dikerjakan dan tulis satuannya.", "step2": "Pisahkan ukuran lapangan dari angka pada label produk.", "step3": "Hitung luas, tampilkan asumsi, lalu bulatkan ke ukuran kemasan.",
         "tool_heading": "Dua alat, satu tujuan: asumsi terlihat", "tool_intro": "Semua hitungan berjalan di peramban. Angka yang Anda masukkan tidak dikirim ke server Vijeron.", "paint": "Estimasi cat dinding", "paint_desc": "Hitung luas bersih, lapisan, dan liter berdasarkan daya sebar cat yang Anda masukkan.", "tile": "Estimasi keramik", "tile_desc": "Hitung luas, cadangan, dan jumlah kotak berdasarkan cakupan pada kemasan.", "open": "Gunakan alat", "read": "Baca panduan",
-        "guide_heading": "Delapan panduan untuk keputusan yang lebih jelas", "guide_intro": "Mulai dari meter persegi dan sketsa, lalu lanjut ke cat, keramik, dan catatan pesanan. Tiap panduan memuat contoh dan kesalahan yang perlu dihindari.",
-        "source_note": "Ditulis untuk Vijeron. Sumber digunakan untuk memeriksa konsep; teks dan gambar sumber tidak diterbitkan ulang.", "worked": "Contoh hitung", "pitfall": "Kesalahan yang perlu dihindari", "references": "Rujukan", "next": "Panduan berikutnya", "updated": "Diperbarui 9 Oktober 2026", "footer": "Panduan perencanaan ukuran rumah. Hasil alat adalah estimasi, bukan survei bangunan atau penawaran pemasok.",
+        "guide_heading": "Sembilan panduan untuk keputusan yang lebih jelas", "guide_intro": "Mulai dari meter persegi dan sketsa, lalu lanjut ke cat, keramik, dan catatan pesanan. Tiap panduan memuat contoh dan kesalahan yang perlu dihindari.",
+        "source_note": "Ditulis untuk Vijeron. Sumber digunakan untuk memeriksa konsep; teks dan gambar sumber tidak diterbitkan ulang.", "worked": "Contoh hitung", "pitfall": "Kesalahan yang perlu dihindari", "references": "Rujukan", "next": "Panduan berikutnya", "updated": "Diperbarui 26 November 2026", "footer": "Panduan perencanaan ukuran rumah. Hasil alat adalah estimasi, bukan survei bangunan atau penawaran pemasok.",
         "method_title": "Metode, rumus, dan sumber", "method_desc": "Cara kami menghitung, memilih contoh, dan membatasi hasil estimasi.", "about_title": "Tentang Rumah Terukur", "about_desc": "Proyek Vijeron yang membantu pembaca merencanakan material dari ukuran dan spesifikasi yang dapat diperiksa.", "privacy_title": "Kebijakan privasi", "privacy_desc": "Cara kalkulator, analitik, dan iklan bekerja pada Rumah Terukur.",
         "paint_title": "Hitung kebutuhan cat dinding", "paint_intro": "Ukur panjang dan lebar ruang persegi panjang, tinggi dinding, dan total bukaan yang tidak dicat. Masukkan daya sebar per liter dari label produk.",
         "tile_title": "Hitung kebutuhan keramik per kotak", "tile_intro": "Masukkan luas bidang sederhana atau hasil sketsa Anda, cakupan satu kotak dari kemasan, dan cadangan yang Anda pilih.",
@@ -43,8 +42,8 @@ T = {
         "start": "Learn to measure", "calc": "Open calculators", "hero_note": "Measurement matters more than a quick number", "hero_note_body": "Room shape, openings, layout and package specifications all affect the answer. Save a sketch and recheck dimensions before buying.",
         "steps": "From a sketch to an order note", "step1": "Measure the exact surface to be worked on and record units.", "step2": "Keep field measurements separate from product-label figures.", "step3": "Calculate area, show assumptions and then round to available packs.",
         "tool_heading": "Two tools that show their assumptions", "tool_intro": "Calculations run in your browser. Your numbers are not sent to a Vijeron server.", "paint": "Wall paint estimate", "paint_desc": "Calculate net area, coats and litres using the product coverage you enter.", "tile": "Tile box estimate", "tile_desc": "Calculate area, allowance and whole boxes from the package's coverage.", "open": "Use tool", "read": "Read guide",
-        "guide_heading": "Eight guides for clearer decisions", "guide_intro": "Start with square metres and sketches, then move to paint, tile and an order note. Each guide has a worked example and a pitfall.",
-        "source_note": "Written for Vijeron. Sources verify concepts; their text and images are not republished.", "worked": "Worked example", "pitfall": "Pitfall to avoid", "references": "References", "next": "Next guide", "updated": "Updated 9 October 2026", "footer": "A home-measurement planning guide. Tool results are estimates, not a building survey or supplier quotation.",
+        "guide_heading": "Nine guides for clearer decisions", "guide_intro": "Start with square metres and sketches, then move to paint, tile and an order note. Each guide has a worked example and a pitfall.",
+        "source_note": "Written for Vijeron. Sources verify concepts; their text and images are not republished.", "worked": "Worked example", "pitfall": "Pitfall to avoid", "references": "References", "next": "Next guide", "updated": "Updated 26 November 2026", "footer": "A home-measurement planning guide. Tool results are estimates, not a building survey or supplier quotation.",
         "method_title": "Method, formulas and sources", "method_desc": "How we calculate, choose examples and limit the estimates.", "about_title": "About Measured Home", "about_desc": "A Vijeron project helping readers plan materials from checkable dimensions and product specifications.", "privacy_title": "Privacy policy", "privacy_desc": "How calculators, analytics and advertising work on Measured Home.",
         "paint_title": "Estimate wall paint", "paint_intro": "Measure a rectangular room's length, width and wall height, plus unpainted openings. Enter coverage per litre from your selected product's label.",
         "tile_title": "Estimate tile by the box", "tile_intro": "Enter a simple surface area or the result of your sketch, coverage per box from the package, and your chosen allowance.",
@@ -75,20 +74,18 @@ def add_url(lang: str, suffix: str = "") -> None:
     URLS.append(SITE + path(lang, suffix))
 
 
-def head(lang: str, suffix: str, title: str, desc: str, kind: str = "WebPage", ads: bool = True) -> str:
+def head(lang: str, suffix: str, title: str, desc: str, kind: str = "WebPage", ads: bool = True, published: str = PUBLISHED) -> str:
     url = SITE + path(lang, suffix)
     other = "en" if lang == "id" else "id"
     schema = {"@context": "https://schema.org", "@type": kind, "name": title, "description": desc, "url": url,
-              "inLanguage": lang, "datePublished": UPDATED, "dateModified": UPDATED,
+              "inLanguage": lang, "datePublished": published, "dateModified": UPDATED,
               "author": {"@type": "Organization", "name": "Vijeron", "url": "https://vijeron.com/"},
               "publisher": {"@type": "Organization", "name": "Vijeron", "url": "https://vijeron.com/"},
               "isPartOf": {"@type": "WebSite", "name": "Rumah Terukur | Vijeron", "url": SITE + "/"}}
     consent = ("<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}"
                "gtag('consent','default',{ad_storage:'denied',analytics_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',wait_for_update:500});</script>"
-               "<script async src='https://fundingchoicesmessages.google.com/i/pub-6180580801533680?ers=1'></script>"
                "<script async src='https://www.googletagmanager.com/gtag/js?id=G-79X7K7H4MJ'></script>"
-               "<script>gtag('js',new Date());gtag('config','G-79X7K7H4MJ');</script>"
-               "<script async crossorigin='anonymous' src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6180580801533680'></script>") if ads else ""
+               "<script>gtag('js',new Date());gtag('config','G-79X7K7H4MJ');</script>") if ads else ""
     alternates = "".join(f"<link rel='alternate' hreflang='{code}' href='{e(SITE + path(code, suffix))}'>" for code in ("id", "en"))
     alternates += f"<link rel='alternate' hreflang='x-default' href='{e(SITE + path('id', suffix))}'>"
     return (f"<!doctype html><html lang='{lang}'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>"
@@ -96,7 +93,7 @@ def head(lang: str, suffix: str, title: str, desc: str, kind: str = "WebPage", a
             f"<link rel='canonical' href='{e(url)}'>{alternates}<link rel='icon' type='image/svg+xml' href='/assets/icon.svg'>"
             f"<link rel='stylesheet' href='/assets/site.css'><meta property='og:type' content='{'article' if kind == 'Article' else 'website'}'>"
             f"<meta property='og:title' content='{e(title)}'><meta property='og:description' content='{e(desc)}'><meta property='og:url' content='{e(url)}'>"
-            f"<script type='application/ld+json'>{json.dumps(schema, ensure_ascii=False).replace('<', '\\u003c')}</script>{consent}{ADS_LOADER if ads else ''}<script defer src=https://vijeron.com/assets/vijeron-share.js></script></head><body>")
+            f"<script type='application/ld+json'>{json.dumps(schema, ensure_ascii=False).replace('<', '\\u003c')}</script>{consent}<script defer src=https://vijeron.com/assets/vijeron-share.js></script></head><body>")
 
 
 def chrome(lang: str, suffix: str) -> str:
@@ -128,7 +125,7 @@ def source_links(keys: list[str]) -> str:
 def home(lang: str) -> None:
     t = T[lang]
     cards = "".join(
-        f"<article class='guide-card'><span class='card-number'>{i+1:02d} / 08</span><h3><a href='{path(lang, 'panduan/' + guide['slug'] + '/')}'>{e(guide[lang]['title'])}</a></h3>"
+        f"<article class='guide-card'><span class='card-number'>{i+1:02d} / {len(GUIDES):02d}</span><h3><a href='{path(lang, 'panduan/' + guide['slug'] + '/')}'>{e(guide[lang]['title'])}</a></h3>"
         f"<p>{e(guide[lang]['summary'])}</p><a class='card-link' href='{path(lang, 'panduan/' + guide['slug'] + '/')}'>{e(t['read'])} ↗</a></article>"
         for i, guide in enumerate(GUIDES))
     steps = "".join(f"<li><span>0{i}</span>{e(t['step'+str(i)])}</li>" for i in (1, 2, 3))
@@ -153,14 +150,14 @@ def guide_page(lang: str, article: dict, index: int) -> None:
     next_item = GUIDES[(index + 1) % len(GUIDES)]
     sections = "".join(f"<section class='prose-section'><h2>{e(title)}</h2><p>{e(body)}</p></section>" for title, body in item["sections"])
     body = (f"<main id='main' class='wrap article-layout'><article><nav class='crumb'><a href='{path(lang)}'>{e(t['home'])}</a><span> / </span>{e(t['guides'])} {index+1:02d}</nav>"
-            f"<header class='article-head'><p class='eyebrow'>{e(t['field_guide'])} / {index+1:02d}—08</p><h1>{e(item['title'])}</h1><p class='lead'>{e(item['summary'])}</p><p class='byline'>Vijeron · {e(t['updated'])}</p></header>"
+            f"<header class='article-head'><p class='eyebrow'>{e(t['field_guide'])} / {index+1:02d}—{len(GUIDES):02d}</p><h1>{e(item['title'])}</h1><p class='lead'>{e(item['summary'])}</p><p class='byline'>Vijeron · {e(t['updated'])}</p></header>"
             f"<div class='prose'>{sections}<aside class='example'><span class='eyebrow'>{e(t['worked'])}</span><p>{e(item['example'])}</p></aside>"
             f"<aside class='pitfall'><strong>{e(t['pitfall'])}</strong><p>{e(item['pitfall'])}</p></aside><section class='references'><h2>{e(t['references'])}</h2>{source_links(article['sources'])}</section></div>"
             f"<p class='next-guide'><span>{e(t['next'])}</span><a href='{path(lang, 'panduan/' + next_item['slug'] + '/')}'>{e(next_item[lang]['title'])} ↗</a></p></article>"
             f"<aside class='article-aside'><div class='aside-panel'><span class='eyebrow'>{e(t['tool_label'])} / 01—02</span><h2>{e(t['tool_heading'])}</h2>"
             f"<p>{e(t['tool_intro'])}</p><a href='{path(lang, 'alat/cat/')}'>{e(t['paint'])} ↗</a><a href='{path(lang, 'alat/keramik/')}'>{e(t['tile'])} ↗</a></div>"
             f"<div class='aside-panel'><h2>{e(t['method'])}</h2><p>{e(t['source_note'])}</p><a href='{path(lang, 'metode/')}'>{e(t['read'])} ↗</a></div></aside></main>")
-    write(path(lang, suffix) + "index.html", head(lang, suffix, item["title"], item["summary"], "Article") + chrome(lang, suffix) + body + finish(lang))
+    write(path(lang, suffix) + "index.html", head(lang, suffix, item["title"], item["summary"], "Article", published=article.get("published", PUBLISHED)) + chrome(lang, suffix) + body + finish(lang))
     add_url(lang, suffix)
 
 
@@ -184,13 +181,15 @@ def tool_page(lang: str, kind: str) -> None:
     formula = t["paint_formula"] if paint else t["tile_formula"]
     limit = t["paint_limit"] if paint else t["tile_limit"]
     related = GUIDES[3 if paint else 4]
+    extra_guide = GUIDES[-1] if paint else None
+    extra_link = (f"<p>{e(extra_guide[lang]['summary'])}</p><a href='{path(lang, 'panduan/' + extra_guide['slug'] + '/')}'>{e(extra_guide[lang]['title'])} ↗</a>" if extra_guide else "")
     body = (f"<main id='main' class='wrap tool-page'><nav class='crumb'><a href='{path(lang)}'>{e(t['home'])}</a><span> / </span>{e(t['tools'])}</nav>"
             f"<header class='tool-head'><p class='eyebrow'>{e(t['calculator_label'])} / {'01' if paint else '02'}</p><h1>{e(title)}</h1><p class='lead'>{e(intro)}</p></header>"
             f"<div class='calculator-grid'><form id='calculator' data-kind='{kind}' data-lang='{lang}'><div class='fields'>{fields}</div>"
             f"<button class='button' type='submit'>{e(t['calculate'])} ↗</button></form><div class='result-panel' id='result' role='status' aria-live='polite'>"
             f"<span class='eyebrow'>{e(t['result'])}</span><strong>—</strong><p>{e(t['empty_result'])}</p></div></div>"
             f"<div class='tool-explain'><section><h2>{e(t['method'])}</h2><p>{e(formula)}</p><p>{e(limit)}</p><a href='{path(lang, 'metode/')}'>{e(t['method'])} ↗</a></section>"
-            f"<section><h2>{e(t['next'])}</h2><p>{e(related[lang]['summary'])}</p><a href='{path(lang, 'panduan/' + related['slug'] + '/')}'>{e(related[lang]['title'])} ↗</a></section></div></main>")
+            f"<section><h2>{e(t['next'])}</h2><p>{e(related[lang]['summary'])}</p><a href='{path(lang, 'panduan/' + related['slug'] + '/')}'>{e(related[lang]['title'])} ↗</a>{extra_link}</section></div></main>")
     write(path(lang, suffix) + "index.html", head(lang, suffix, title, intro) + chrome(lang, suffix) + body + finish(lang, True))
     add_url(lang, suffix)
 
@@ -201,17 +200,17 @@ def info_page(lang: str, kind: str) -> None:
         "metode": (t["method_title"], t["method_desc"], [
             (("Rumus" if lang == "id" else "Formulas"), ("Cat: luas kotor = 2 × (panjang + lebar) × tinggi; luas bersih = luas kotor − bukaan; liter = luas bersih × lapisan ÷ daya sebar. Keramik: luas pesanan = luas bidang × (1 + cadangan/100); kotak = pembulatan ke atas dari luas pesanan ÷ cakupan satu kotak." if lang == "id" else "Paint: gross area = 2 × (length + width) × height; net area = gross area − openings; litres = net area × coats ÷ coverage. Tile: order area = surface × (1 + allowance/100); boxes = round up order area ÷ coverage per box.")),
             (("Asumsi" if lang == "id" else "Assumptions"), ("Alat cat menganggap empat dinding ruang persegi panjang dengan tinggi sama. Alat keramik memakai luas yang Anda masukkan, bukan simulasi susunan keping. Daya sebar, cakupan kotak, dan cadangan berasal dari pengguna. Harga, ongkos kerja, pajak, primer, dan kemasan cat tidak dihitung." if lang == "id" else "The paint tool assumes four walls of a rectangle at one height. The tile tool uses your entered area, not a tile-layout simulation. Users provide product coverage and allowance. Prices, labour, taxes, primer and paint-can sizes are excluded.")),
-            (("Proses editorial" if lang == "id" else "Editorial process"), ("Panduan dan contoh ditulis khusus untuk Vijeron pada 9 Oktober 2026. Rujukan di bawah digunakan untuk mengecek satuan, batas daya sebar, dan perencanaan material. Tidak ada hasil pengujian produk, foto proyek nyata, atau sertifikasi profesional yang diklaim. Perubahan penting dicatat lewat Git." if lang == "id" else "Guides and examples were written for Vijeron on 9 October 2026. References below check units, coverage limits and material planning. We claim no product tests, real-project photos or professional certification. Material changes are recorded in Git.")),
+            (("Proses editorial" if lang == "id" else "Editorial process"), ("Panduan awal ditulis khusus untuk Vijeron pada 9 Oktober 2026; panduan dua warna ditambahkan 26 November 2026. Rujukan di bawah digunakan untuk mengecek satuan, batas daya sebar, dan perencanaan material. Tidak ada hasil pengujian produk, foto proyek nyata, atau sertifikasi profesional yang diklaim. Perubahan penting dicatat lewat Git." if lang == "id" else "The original guides were written for Vijeron on 9 October 2026; the two-tone guide was added on 26 November 2026. References below check units, coverage limits and material planning. We claim no product tests, real-project photos or professional certification. Material changes are recorded in Git.")),
         ]),
         "tentang": (t["about_title"], t["about_desc"], [
             (("Tujuan" if lang == "id" else "Purpose"), ("Rumah Terukur membantu pembaca mengubah sketsa dan label kemasan menjadi perkiraan yang dapat dihitung ulang. Situs ini bahan literasi perencanaan, bukan jasa ukur, desain struktur, pemasangan, atau penjualan bahan." if lang == "id" else "Measured Home helps readers turn sketches and package labels into reproducible estimates. It is a planning-literacy resource, not a measuring, structural-design, installation or material-sales service.")),
             (("Penerbit" if lang == "id" else "Publisher"), ("Vijeron menerbitkan panduan ini sebagai bagian dari katalog di vijeron.com. Organisasi yang ditautkan sebagai sumber tidak berafiliasi dengan kami. Kirim koreksi melalui halaman kontak portal beserta URL dan rincian yang perlu diperiksa." if lang == "id" else "Vijeron publishes this guide as part of its catalog at vijeron.com. Linked source organizations are not affiliated with us. Send corrections through the portal contact page with a URL and the passage to review.")),
-            (("Iklan" if lang == "id" else "Ads"), ("Kode Google AdSense ada pada halaman konten. Penayangan bergantung pada persetujuan AdSense dan pilihan privasi yang berlaku. Iklan tidak menentukan rumus atau rekomendasi editorial. Tidak ada tautan afiliasi produk pada peluncuran ini." if lang == "id" else "Google AdSense code is present on content pages. Serving depends on AdSense approval and applicable privacy choices. Ads do not determine formulas or editorial recommendations. This launch has no product affiliate links.")),
+            (("Iklan" if lang == "id" else "Ads"), ("Monetag dapat menayangkan iklan melalui konfigurasi domain Vijeron. Iklan tidak menentukan rumus atau rekomendasi editorial. Tidak ada tautan afiliasi produk dalam panduan ini." if lang == "id" else "Monetag may serve ads through Vijeron's domain configuration. Ads do not determine formulas or editorial recommendations. These guides contain no product affiliate links.")),
         ]),
         "privasi": (t["privacy_title"], t["privacy_desc"], [
             (("Data kalkulator" if lang == "id" else "Calculator data"), ("Dimensi, bukaan, jumlah lapisan, daya sebar, luas, cadangan, dan cakupan kemasan diproses di peramban. Situs ini tidak mengirim atau menyimpan angka yang Anda masukkan pada server Vijeron." if lang == "id" else "Dimensions, openings, coats, paint coverage, surface area, allowance and box coverage are processed in your browser. This site does not send or store your inputs on a Vijeron server.")),
             (("Analitik" if lang == "id" else "Analytics"), ("Google Analytics 4 dipakai untuk kunjungan dan peristiwa pemakaian alat. Peristiwa hanya berisi nama alat dan bahasa halaman, tanpa input atau hasil. Ketersediaannya bergantung pada pilihan persetujuan." if lang == "id" else "Google Analytics 4 measures visits and tool-use events. Events contain only the tool name and page language, not inputs or results. Availability depends on consent choices.")),
-            (("Iklan dan persetujuan" if lang == "id" else "Advertising and consent"), ("Kode AdSense dan Google Funding Choices dapat dimuat pada halaman konten. Penyimpanan iklan, personalisasi, dan analitik dimulai dalam keadaan ditolak hingga pilihan persetujuan yang berlaku diperoleh. Google dapat memproses data menurut kebijakan layanannya." if lang == "id" else "AdSense and Google Funding Choices code may load on content pages. Ad storage, personalization and analytics storage start denied until applicable consent is obtained. Google may process data under its service policies.")),
+            (("Iklan dan persetujuan" if lang == "id" else "Advertising and consent"), ("Monetag dapat menayangkan iklan melalui lapisan domain Vijeron. Google Analytics 4 juga dimuat pada halaman konten dengan penyimpanan analitik yang dimulai dalam keadaan ditolak. Baca kebijakan privasi Vijeron untuk pilihan iklan dan pemrosesan data penyedia." if lang == "id" else "Monetag may serve ads through Vijeron's domain layer. Google Analytics 4 also loads on content pages with analytics storage initially denied. See Vijeron's privacy policy for ad choices and provider data handling.")),
             (("Kontak" if lang == "id" else "Contact"), ("Untuk pertanyaan privasi atau koreksi, gunakan halaman kontak Vijeron. Jangan mengirim denah rumah atau alamat pribadi yang tidak diperlukan." if lang == "id" else "Use the Vijeron contact page for privacy questions or corrections. Do not send unnecessary home plans or private addresses.")),
         ]),
     }

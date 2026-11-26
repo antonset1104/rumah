@@ -195,4 +195,27 @@ GUIDES = [
             "pitfall": "Do not save only '7 litres' without the measurements and product specification behind that figure.",
         },
     },
+    {
+        "slug": "cat-dua-warna-dinding", "sources": ["nist", "paint"], "published": "2026-11-26",
+        "id": {
+            "title": "Menghitung cat untuk dinding dua warna", "summary": "Pisahkan luas tiap warna dan kebutuhan lapisannya sebelum menghitung liter cat.",
+            "sections": [
+                ("Sketsa batas warna pada setiap dinding", "Ukur lebar dan tinggi setiap dinding dalam meter. Tandai tinggi garis pemisah kedua warna dari lantai. Jika garisnya berbeda antardinding, catat tiap dinding sendiri. Kurangi pintu atau jendela hanya dari bagian warna yang benar-benar ditempatinya; bukaan yang melintasi garis perlu dibagi ke dua bidang."),
+                ("Hitung tiap warna secara terpisah", "Untuk dinding persegi panjang setinggi 2,8 m dengan batas warna pada 1,2 m, luas warna bawah adalah lebar × 1,2 m dan luas warna atas adalah lebar × 1,6 m. Jumlahkan semua dinding setelah mengurangi bukaan. Kalikan luas bersih setiap warna dengan jumlah lapisan yang direncanakan, lalu bagi dengan daya sebar per liter per lapis pada label produk masing-masing."),
+                ("Tinjau sebelum membeli", "Warna, jenis cat, permukaan, primer, dan perpindahan dari warna gelap ke terang dapat mengubah jumlah lapisan nyata. Bulatkan ke ukuran kemasan yang tersedia setelah hasil kedua warna dihitung. Kalkulator empat dinding di situs ini menganggap seluruh tinggi dinding satu warna; untuk dua warna, gunakan rumus pada panduan ini atau tabel hitung terpisah."),
+            ],
+            "example": "Empat dinding memiliki luas warna bawah bersih 16 m² dan warna atas bersih 21 m². Jika masing-masing butuh 2 lapis dan label kedua produk menyebut 10 m²/L/lapis, kebutuhan dasar adalah 3,2 L warna bawah dan 4,2 L warna atas, sebelum penyesuaian permukaan dan kemasan.",
+            "pitfall": "Jangan membagi jumlah luas dua warna dengan daya sebar satu produk jika cat, lapisan, atau daya sebarnya berbeda.",
+        },
+        "en": {
+            "title": "Estimate paint for a two-tone wall", "summary": "Separate each colour's area and coat count before calculating litres.",
+            "sections": [
+                ("Sketch the colour boundary on each wall", "Measure the width and height of every wall in metres. Mark the height of the dividing line above the floor. If that line changes between walls, record each wall separately. Subtract a door or window only from the colour area it actually occupies; split an opening that crosses the line between the two areas."),
+                ("Calculate each colour independently", "For a rectangular wall 2.8 m high with the colour boundary at 1.2 m, lower-colour area is wall width × 1.2 m and upper-colour area is wall width × 1.6 m. Sum the walls after subtracting openings. Multiply each colour's net area by its planned coats, then divide by the coverage per litre per coat stated on that product's label."),
+                ("Review before ordering", "Colour, paint type, surface, primer and a change from dark to light can affect the real number of coats. Choose available can sizes after calculating both colours. This site's four-wall calculator assumes the full wall height has one colour; for two colours, use the formula in this guide or a separate calculation sheet."),
+            ],
+            "example": "Across four walls, the lower colour has 16 m² of net area and the upper colour 21 m². At two coats each and a stated 10 m²/L/coat for both products, base needs are 3.2 L lower and 4.2 L upper, before surface and packaging adjustments.",
+            "pitfall": "Do not divide the combined area by one product's coverage when the paints, coat counts or coverage figures differ.",
+        },
+    },
 ]

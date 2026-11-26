@@ -37,9 +37,9 @@ def local_target(url: str) -> Path | None:
 
 
 def check() -> None:
-    assert len(GUIDES) == 8
+    assert len(GUIDES) == 9
     pages = sorted(OUT.rglob("*.html"))
-    assert len(pages) == 29, f"expected 28 public pages plus 404, got {len(pages)}"
+    assert len(pages) == 31, f"expected 30 public pages plus 404, got {len(pages)}"
     for file in pages:
         if file.name == "404.html":
             continue
@@ -55,11 +55,10 @@ def check() -> None:
         assert f"<link rel='canonical' href='{url}'>" in raw
         assert raw.count("hreflang=") == 3
         assert "<meta name='description'" in raw
-        if any(section in rel for section in ("privasi/", "tentang/", "metode/")):
-            assert "pagead2.googlesyndication.com" not in raw
-            assert "vijeron-ads.js" not in raw
-        else:
-            assert "ca-pub-6180580801533680" in raw
+        assert "pagead2.googlesyndication.com" not in raw
+        assert "fundingchoicesmessages.google.com" not in raw
+        assert "vijeron-ads.js" not in raw
+        if not any(section in rel for section in ("privasi/", "tentang/", "metode/")):
             assert raw.index("gtag('consent','default'") < raw.index("gtag('config'")
         for tag, attrs in page.tags:
             if tag not in ("a", "link", "script"):
@@ -71,10 +70,10 @@ def check() -> None:
     tree = ElementTree.parse(OUT / "sitemap.xml")
     ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
     urls = [n.text for n in tree.findall("s:url/s:loc", ns)]
-    assert len(urls) == 28 and len(set(urls)) == 28
+    assert len(urls) == 30 and len(set(urls)) == 30
     assert all(url.startswith(SITE + "/") for url in urls)
     assert (OUT / "robots.txt").read_text(encoding="utf-8").find("sitemap.xml") >= 0
-    print("PASS: 28 public pages, 8 bilingual guides, local links, sitemap, metadata, tags")
+    print("PASS: 30 public pages, 9 bilingual guides, local links, sitemap, metadata, tags")
 
 
 if __name__ == "__main__":

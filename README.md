@@ -4,11 +4,11 @@ Original, bilingual home-measurement and material-planning site for `rumah.vijer
 
 ## Pages and tools
 
-- Eight original guides in Indonesian and English. Each has a worked example, a limitation and source links.
+- Nine original guides in Indonesian and English. Each has a worked example, a limitation and source links.
 - Two browser-only calculators: paint for four walls of a rectangular room, and tile boxes from a measured area.
 - Users enter product coverage and allowance. The site does not invent universal coverage, current prices or supplier availability.
 - Static HTML, per-page canonicals, `hreflang` ID/EN, Article or WebPage JSON-LD, sitemap, robots.txt and ads.txt.
-- GA4 `G-79X7K7H4MJ` and AdSense `ca-pub-6180580801533680` on content pages. Consent defaults denied and Funding Choices code is present. Ad serving depends on account approval and applicable consent.
+- GA4 `G-79X7K7H4MJ` on content pages, with consent defaults denied. Monetag is delivered by the domain's Cloudflare layer; this static build contains no Google AdSense or Adsterra loader.
 
 ## Build and check
 
