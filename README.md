@@ -4,7 +4,7 @@ Original, bilingual home-measurement and material-planning site for `rumah.vijer
 
 ## Pages and tools
 
-- Nine original guides in Indonesian and English. Each has a worked example, a limitation and source links.
+- Ten original guides in Indonesian and English. Each has a worked example, a limitation and source links.
 - Two browser-only calculators: paint for four walls of a rectangular room, and tile boxes from a measured area.
 - Users enter product coverage and allowance. The site does not invent universal coverage, current prices or supplier availability.
 - Static HTML, per-page canonicals, `hreflang` ID/EN, Article or WebPage JSON-LD, sitemap, robots.txt and ads.txt.

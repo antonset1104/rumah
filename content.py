@@ -218,4 +218,27 @@ GUIDES = [
             "pitfall": "Do not divide the combined area by one product's coverage when the paints, coat counts or coverage figures differ.",
         },
     },
+    {
+        "slug": "menghitung-cat-plafon", "sources": ["nist", "paint"], "published": "2026-11-28",
+        "id": {
+            "title": "Menghitung kebutuhan cat plafon secara terpisah", "summary": "Ukur bidang plafon, periksa daya sebar produk, lalu hitung kebutuhan tiap lapisan tanpa mencampurnya dengan luas dinding.",
+            "sections": [
+                ("Ukur permukaan yang akan dicat", "Untuk plafon datar berbentuk persegi panjang, ukur panjang dan lebarnya dalam meter, lalu kalikan untuk memperoleh m². Tandai bagian yang tidak dicat, misalnya bukaan besar, dan kurangi luasnya hanya jika memang tidak membutuhkan cat. Untuk bentuk bertingkat atau miring, bagi menjadi bidang sederhana dan ukur tiap bidang pada permukaannya; proyeksi lantai dapat berbeda dari luas permukaan miring."),
+                ("Pisahkan lapisan dan daya sebar", "Kalikan luas bersih plafon dengan jumlah lapisan yang direncanakan, kemudian bagi dengan daya sebar per liter per lapis dari label cat yang dipilih. Daya sebar dapat berubah menurut tekstur, kondisi permukaan, dan metode aplikasi. Jangan otomatis memakai daya sebar cat dinding untuk produk plafon yang berbeda. Primer dihitung sebagai produk dan lapisan tersendiri."),
+                ("Rencanakan pembelian sesudah hitungan dasar", "Catat hasil liter dasar sebelum memilih ukuran kemasan. Bandingkan dengan ukuran kaleng yang benar-benar tersedia dan petunjuk produk. Kalkulator cat dinding di situs ini hanya menghitung empat dinding ruang persegi panjang; tambahkan kebutuhan plafon dari panduan ini secara terpisah agar tidak terhitung dua kali."),
+            ],
+            "example": "Contoh ilustratif: plafon datar 4,2 m × 3,5 m = 14,7 m². Dua lapisan dengan asumsi label 10 m²/L/lapis memerlukan 14,7 × 2 ÷ 10 = 2,94 L sebelum penyesuaian kondisi permukaan dan pilihan kemasan.",
+            "pitfall": "Jangan menjumlahkan luas plafon ke luas empat dinding lalu memakai satu daya sebar jika kedua bidang menggunakan produk atau jumlah lapisan berbeda.",
+        },
+        "en": {
+            "title": "Estimate ceiling paint separately from wall paint", "summary": "Measure the ceiling surface, read product coverage, and calculate each coat without blending it into the wall area.",
+            "sections": [
+                ("Measure the surface to be painted", "For a flat rectangular ceiling, measure its length and width in metres and multiply for square metres. Mark large areas that will not be painted, and subtract them only when they genuinely require no coating. For stepped or sloped ceilings, divide the surface into simple sections and measure each actual face; its area may differ from the floor projection."),
+                ("Keep coats and coverage separate", "Multiply the net ceiling area by planned coats, then divide by the selected paint's stated square metres per litre per coat. Coverage can change with texture, surface condition and application method. Do not automatically use a wall paint figure for a different ceiling product. Calculate primer as a separate product and coat."),
+                ("Choose packages after the base calculation", "Record the unrounded litres before choosing can sizes. Check the sizes actually sold and the product instructions. This site's wall calculator covers only four walls of a rectangular room; calculate ceiling paint from this guide separately so the area is not counted twice."),
+            ],
+            "example": "Illustration: a flat 4.2 m × 3.5 m ceiling covers 14.7 m². Two coats at an assumed label coverage of 10 m²/L/coat require 14.7 × 2 ÷ 10 = 2.94 L before surface and package adjustments.",
+            "pitfall": "Do not add ceiling area to four-wall area and use one coverage figure when the surfaces need different products or coat counts.",
+        },
+    },
 ]
