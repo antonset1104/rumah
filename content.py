@@ -6,6 +6,7 @@ SOURCES = {
     "tile": ("The Home Depot — How to calculate square footage", "https://www.homedepot.com/c/ah/how-to-calculate-square-footage/9ba683603be9fa5395fab90647548f6"),
     "layout": ("Daltile — Floor patterns and planning", "https://www.daltile.com/how-to/floor-patterns"),
     "lead": ("US EPA — Lead Renovation, Repair and Painting", "https://www.epa.gov/lead/lead-renovation-repair-and-painting-program"),
+    "triangle": ("NIST — Circumference, Area and Volume", "https://www.nist.gov/pml/owm/circumference-area-and-volume"),
 }
 
 # Each page adds a reproducible example and a practical limitation. Sources check
@@ -242,3 +243,29 @@ GUIDES = [
         },
     },
 ]
+
+GUIDES.append({
+    "slug": "luas-lantai-segitiga", "sources": ["triangle", "nist"],
+    "id": {
+        "title": "Menghitung luas lantai segitiga dari alas dan tinggi tegak lurus",
+        "summary": "Ukur tinggi yang benar, hitung luas segitiga, lalu pisahkan luas bidang dari kebutuhan material.",
+        "sections": [
+            ("Tentukan alas dan tinggi yang saling tegak lurus", "Pilih satu sisi sebagai alas dan ukur jarak tegak lurus dari sudut seberangnya ke garis alas. Tinggi bukan otomatis sisi miring. Pada ruang yang tidak beraturan, buat sketsa dan pastikan ketiga titik sudut membentuk bidang yang memang dapat diperlakukan sebagai segitiga. Catat ukuran dalam satuan yang sama sebelum menghitung."),
+            ("Hitung setengah alas kali tinggi", "Luas segitiga = alas × tinggi tegak lurus ÷ 2. Jika alas dan tinggi dalam meter, hasilnya meter persegi. Sebagai pemeriksaan, dua segitiga dengan alas dan tinggi yang sama dapat disusun menjadi jajar genjang dengan luas alas × tinggi. Bila bidang lantai terdiri dari persegi panjang dan segitiga, hitung keduanya terpisah lalu jumlahkan luasnya tanpa tumpang tindih."),
+            ("Pisahkan luas dan rencana potongan", "Luas matematika hanya menunjukkan permukaan yang perlu ditutup. Arah pemasangan, ukuran ubin, dan potongan di tepi segitiga memengaruhi jumlah material yang dibeli. Gambarkan pola pada sketsa atau uji susunan sebelum menambahkan cadangan yang Anda pilih sendiri. Tidak ada satu persentase cadangan yang berlaku untuk semua bentuk dan produk."),
+        ],
+        "example": "Contoh ilustratif: alas 4,0 m dan tinggi tegak lurus 2,5 m menghasilkan 4,0 × 2,5 ÷ 2 = 5,0 m². Bila tersambung ke bidang persegi panjang 3,0 × 2,0 m tanpa tumpang tindih, luas gabungannya 5,0 + 6,0 = 11,0 m² sebelum rencana potongan.",
+        "pitfall": "Jangan mengganti tinggi tegak lurus dengan panjang sisi miring; hasil luas dapat terlalu besar.",
+    },
+    "en": {
+        "title": "Measure a triangular floor area with a perpendicular height",
+        "summary": "Choose a true perpendicular height, calculate the triangle and keep surface area separate from material planning.",
+        "sections": [
+            ("Choose a base and its perpendicular height", "Select one edge as the base and measure the perpendicular distance from the opposite corner to the base line. The sloping edge is not automatically the height. Sketch an irregular room and confirm that the three corners form a region you can treat as a triangle. Use the same units for both measurements."),
+            ("Take half the base times the height", "Triangle area equals base times perpendicular height divided by two. Metres for both measurements yield square metres. As a check, two matching triangles with that base and height form a parallelogram with area base times height. If a floor combines a rectangle and a triangle, calculate each non-overlapping region separately and add their areas."),
+            ("Separate surface area from the cutting plan", "Geometric area describes the surface to cover. Tile size, laying direction and cuts along angled edges affect the material you order. Sketch or test a layout before adding a user-chosen allowance. No single allowance percentage applies to every shape and product."),
+        ],
+        "example": "Illustration: a 4.0 m base and 2.5 m perpendicular height give 4.0 × 2.5 ÷ 2 = 5.0 m². Add a non-overlapping 3.0 × 2.0 m rectangle and the combined area is 5.0 + 6.0 = 11.0 m² before planning cuts.",
+        "pitfall": "Do not substitute a sloping side for the perpendicular height; it can overstate the area.",
+    },
+})
